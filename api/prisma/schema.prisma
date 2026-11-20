@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  TECHNICIAN
+  CLIENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  CLOSED
+}
+
+model User {
+  id                 String   @id @default(uuid())
+  name               String
+  email              String   @unique
+  password           String
+  role               Role
+  avatar             String?
+  // Horários de disponibilidade (só para técnicos), ex: ["08:00","09:00"]
+  availability       String[] @default([])
+  // Técnico criado pelo admin recebe senha provisória
+  mustChangePassword Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  clientTickets     Ticket[] @relation("ClientTickets")
+  technicianTickets Ticket[] @relation("TechnicianTickets")
+
+  @@map("users")
+}
+
+model Service {
+  id        String   @id @default(uuid())
+  title     String
+  price     Decimal  @db.Decimal(10, 2)
+  // Soft delete: serviço desativado não aparece para novos chamados
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ticketServices TicketService[]
+
+  @@map("services")
+}
+
+model Ticket {
+  id           String       @id @default(uuid())
+  title        String
+  description  String
+  status       TicketStatus @default(OPEN)
+  clientId     String
+  technicianId String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  // Excluir o cliente exclui todos os chamados dele
+  client     User            @relation("ClientTickets", fields: [clientId], references: [id], onDelete: Cascade)
+  technician User            @relation("TechnicianTickets", fields: [technicianId], references: [id])
+  services   TicketService[]
+
+  @@map("tickets")
+}
+
+model TicketService {
+  id           String   @id @default(uuid())
+  ticketId     String
+  serviceId    String
+  // Valor guardado no momento em que foi adicionado ao chamado
+  price        Decimal  @db.Decimal(10, 2)
+  isAdditional Boolean  @default(false)
+  createdAt    DateTime @default(now())
+
+  ticket  Ticket  @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  service Service @relation(fields: [serviceId], references: [id])
+
+  @@map("ticket_services")
+}
