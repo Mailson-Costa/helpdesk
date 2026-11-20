@@ -10,6 +10,7 @@ import { NewTicketPage } from './pages/new-ticket'
 import { TechniciansPage } from './pages/technicians'
 import { ClientsPage } from './pages/clients'
 import { ServicesPage } from './pages/services'
+import { FinancialPage } from './pages/financial'
 
 function AppRoutes() {
   const { user, loading } = useAuth()
@@ -39,6 +40,7 @@ function AppRoutes() {
             <Route path="/tecnicos" element={<TechniciansPage />} />
             <Route path="/clientes" element={<ClientsPage />} />
             <Route path="/servicos" element={<ServicesPage />} />
+            <Route path="/financeiro" element={<FinancialPage />} />
           </>
         )}
       </Route>
