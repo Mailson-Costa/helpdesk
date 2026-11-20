@@ -3,7 +3,7 @@
 API do **Sistema de Gerenciamento de Chamados** (desafio prático da formação Full-Stack da Rocketseat).
 Três perfis: **Admin**, **Técnico** e **Cliente**.
 
-🔗 **Deploy:** _(link do Render — adicionar após o deploy)_
+🔗 **Deploy:** https://helpdesk-api-pwb8.onrender.com
 
 ## Tecnologias
 

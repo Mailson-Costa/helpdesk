@@ -2,7 +2,7 @@
 
 Front-end do **Sistema de Gerenciamento de Chamados** (desafio prático da formação Full-Stack da Rocketseat), com painéis para **Admin**, **Técnico** e **Cliente**, feito com **Mobile First** a partir do layout do Figma.
 
-🔗 **Deploy:** _(link da Vercel — adicionar após o deploy)_
+🔗 **Deploy:** https://helpdesk-nine-sand.vercel.app
 🔗 **API:** veja a pasta [`../api`](../api)
 
 ## Tecnologias
