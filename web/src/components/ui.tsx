@@ -47,8 +47,9 @@ export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return <select className={inputClass} {...props} />
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-[10px] border border-gray-500 bg-white p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/10 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/10 ${className}`}>{children}</div>
+export function Card({ children, className = '', hover = false }: { children: ReactNode; className?: string; hover?: boolean }) {
+  const hoverClass = hover ? 'transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/10' : ''
+  return <div className={`rounded-[10px] border border-gray-500 bg-white p-5 ${hoverClass} ${className}`}>{children}</div>
 }
 
 export function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: string | null; size?: 'sm' | 'md' | 'lg' }) {
