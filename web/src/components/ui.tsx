@@ -6,7 +6,7 @@ import { initials } from '../lib/format'
 type Variant = 'primary' | 'secondary' | 'danger' | 'ghost'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-gray-200 text-gray-600 hover:bg-gray-100',
+  primary: 'bg-gradient-to-r from-[#00c853] via-[#007a33] to-black text-white shadow-md shadow-green-600/40 hover:from-[#00e676] hover:via-[#00a651] hover:to-[#052e16] hover:shadow-lg hover:shadow-green-500/50 hover:-translate-y-0.5 active:translate-y-0',
   secondary: 'bg-gray-500 text-gray-200 hover:bg-gray-400/40',
   danger: 'bg-open-light text-open hover:bg-open/20',
   ghost: 'text-gray-300 hover:bg-gray-500',
@@ -47,8 +47,9 @@ export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return <select className={inputClass} {...props} />
 }
 
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-[10px] border border-gray-500 bg-white p-5 ${className}`}>{children}</div>
+export function Card({ children, className = '', hover = false }: { children: ReactNode; className?: string; hover?: boolean }) {
+  const hoverClass = hover ? 'transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-green-600/10' : ''
+  return <div className={`rounded-[10px] border border-gray-500 bg-white p-5 ${hoverClass} ${className}`}>{children}</div>
 }
 
 export function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: string | null; size?: 'sm' | 'md' | 'lg' }) {
@@ -56,7 +57,7 @@ export function Avatar({ name, avatar, size = 'md' }: { name: string; avatar?: s
   const url = avatarUrl(avatar)
   if (url) return <img src={url} alt={name} className={`${sizes} shrink-0 rounded-full object-cover`} />
   return (
-    <span className={`${sizes} flex shrink-0 items-center justify-center rounded-full bg-brand font-bold text-white`}>
+    <span className={`${sizes} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#00e676] to-black font-bold text-white`}>
       {initials(name)}
     </span>
   )

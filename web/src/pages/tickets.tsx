@@ -5,7 +5,7 @@ import { api } from '../lib/api'
 import { useFetch } from '../lib/use-fetch'
 import { currency, dateTime, shortId } from '../lib/format'
 import type { Ticket, TicketStatus } from '../lib/types'
-import { Avatar, Button, Empty, ErrorText, PageTitle } from '../components/ui'
+import { Avatar, Button, Card, Empty, ErrorText, PageTitle } from '../components/ui'
 import { StatusBadge } from '../components/status-badge'
 
 const order: TicketStatus[] = ['IN_PROGRESS', 'OPEN', 'CLOSED']
@@ -57,7 +57,7 @@ export function TicketsPage() {
 
 function TicketCard({ ticket, onStatus }: { ticket: Ticket; onStatus: (id: string, s: TicketStatus) => void }) {
   return (
-    <div className="flex flex-col rounded-[10px] border border-gray-500 bg-white p-5">
+    <Card hover className="flex flex-col">
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-bold text-gray-400">{shortId(ticket.id)}</span>
         <div className="flex gap-1">
@@ -82,7 +82,7 @@ function TicketCard({ ticket, onStatus }: { ticket: Ticket; onStatus: (id: strin
         </span>
         <StatusBadge status={ticket.status} iconOnly />
       </div>
-    </div>
+    </Card>
   )
 }
 

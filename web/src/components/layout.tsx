@@ -46,7 +46,7 @@ export function Layout() {
           onClick={() => setMenuOpen(false)}
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-[5px] px-4 py-3 text-sm transition ${
-              isActive ? 'bg-brand text-gray-600' : 'text-gray-400 hover:bg-gray-200 hover:text-gray-500'
+              isActive ? 'bg-gradient-to-r from-[#00c853] via-[#007a33] to-black text-white shadow-md shadow-green-600/40' : 'text-gray-400 hover:bg-gray-200 hover:text-gray-500'
             }`
           }
         >
