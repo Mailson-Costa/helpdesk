@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { ClipboardList, DollarSign, LogOut, Menu, Plus, UserRound, Users, Wrench, X, CircleUser } from 'lucide-react'
+import { BriefcaseBusiness, ClipboardList, DollarSign, LogOut, Menu, Plus, UserRound, Users, Wrench, X, CircleUser } from 'lucide-react'
 import { useAuth } from '../contexts/auth'
 import { roleLabel } from '../lib/format'
 import { Avatar } from './ui'
@@ -11,7 +11,8 @@ const menus = {
     { to: '/', label: 'Chamados', icon: ClipboardList },
     { to: '/tecnicos', label: 'Técnicos', icon: Users },
     { to: '/clientes', label: 'Clientes', icon: UserRound },
-    { to: '/servicos', label: 'Serviços', icon: Wrench },
+   { to: '/servicos', label: 'Serviços', icon: Wrench },
+{ to: '/funcionarios', label: 'Funcionários', icon: BriefcaseBusiness },
     { to: '/financeiro', label: 'Financeiro', icon: DollarSign },
   ],
   TECHNICIAN: [{ to: '/', label: 'Meus chamados', icon: ClipboardList }],

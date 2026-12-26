@@ -47,6 +47,29 @@ async function main() {
     await prisma.service.createMany({ data: services });
   }
 
+ // Empresa e funcionários de exemplo (idempotente: upsert por nome/CPF)
+const company = await prisma.company.upsert({
+  where: { name: "Empresa Exemplo" },
+  update: {},
+  create: { name: "Empresa Exemplo" },
+});
+
+const employeeExamples = [
+  { name: "Técnico 1", cpf: "11144477735", phone: "85999990001", email: "tecnico1@helpdesk.com", position: "Técnico de suporte", admissionDate: new Date("2024-01-15T00:00:00.000Z") },
+  { name: "Técnico 2", cpf: "52998224725", phone: "85999990002", email: "tecnico2@helpdesk.com", position: "Técnico de suporte", admissionDate: new Date("2024-03-04T00:00:00.000Z") },
+  { name: "Técnico 3", cpf: "39053344705", phone: "85999990003", email: "tecnico3@helpdesk.com", position: "Técnico de campo", admissionDate: new Date("2024-06-10T00:00:00.000Z") },
+  { name: "Funcionária Exemplo", cpf: "14538206717", phone: "85999990004", email: "funcionaria@helpdesk.com", position: "Atendente", admissionDate: new Date("2025-02-03T00:00:00.000Z") },
+];
+for (const e of employeeExamples) {
+  // Liga o funcionário à conta de acesso quando o e-mail coincide (técnicos)
+  const user = await prisma.user.findUnique({ where: { email: e.email } });
+  await prisma.employee.upsert({
+    where: { cpf: e.cpf },
+    update: {},
+    create: { ...e, companyId: company.id, userId: user?.id ?? null },
+  });
+}
+
   console.log("🌱 Seed concluído");
 }
 

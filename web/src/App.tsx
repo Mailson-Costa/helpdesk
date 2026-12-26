@@ -11,6 +11,7 @@ import { TechniciansPage } from './pages/technicians'
 import { ClientsPage } from './pages/clients'
 import { ServicesPage } from './pages/services'
 import { FinancialPage } from './pages/financial'
+import { EmployeesPage } from './pages/employees'
 
 function AppRoutes() {
   const { user, loading } = useAuth()
@@ -40,6 +41,8 @@ function AppRoutes() {
             <Route path="/tecnicos" element={<TechniciansPage />} />
             <Route path="/clientes" element={<ClientsPage />} />
             <Route path="/servicos" element={<ServicesPage />} />
+           
+           <Route path="/funcionarios" element={<EmployeesPage />} />
             <Route path="/financeiro" element={<FinancialPage />} />
           </>
         )}

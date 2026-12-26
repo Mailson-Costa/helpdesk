@@ -39,3 +39,29 @@ export interface Ticket {
   services: TicketServiceItem[]
   total: number
 }
+
+export type EmployeeStatus = 'ACTIVE' | 'INACTIVE'
+
+export interface Company {
+  id: string
+  name: string
+  cnpj: string | null
+  employeesCount: number
+}
+
+export interface Employee {
+  id: string
+  name: string
+  cpf: string
+  phone: string
+  email: string
+  position: string
+  companyId: string
+  company: { id: string; name: string }
+  admissionDate: string
+  status: EmployeeStatus
+  userId: string | null
+  user: { id: string; name: string; email: string; role: Role } | null
+  createdAt: string
+  updatedAt: string
+}

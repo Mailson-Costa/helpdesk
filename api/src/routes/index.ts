@@ -10,6 +10,8 @@ import { ProfileController } from "../controllers/profile-controller";
 import { ServicesController } from "../controllers/services-controller";
 import { TicketsController } from "../controllers/tickets-controller";
 import { ReportsController } from "../controllers/reports-controller";
+import { CompaniesController } from "../controllers/companies-controller";
+import { EmployeesController } from "../controllers/employees-controller";
 
 const sessions = new SessionsController();
 const admins = new AdminsController();
@@ -19,6 +21,8 @@ const profile = new ProfileController();
 const services = new ServicesController();
 const tickets = new TicketsController();
 const reports = new ReportsController();
+const companies = new CompaniesController();
+const employees = new EmployeesController();
 
 const admin = verifyRole(["ADMIN"]);
 
@@ -68,6 +72,15 @@ routes.get("/tickets/:id", tickets.show);
 routes.post("/tickets/:id/services", verifyRole(["TECHNICIAN"]), tickets.addService);
 routes.delete("/tickets/:id/services/:itemId", verifyRole(["TECHNICIAN"]), tickets.removeService);
 routes.patch("/tickets/:id/status", verifyRole(["ADMIN", "TECHNICIAN"]), tickets.updateStatus);
+
+// Empresas e funcionários (admin)
+routes.get("/companies", admin, companies.index);
+routes.post("/companies", admin, companies.create);
+routes.get("/employees", admin, employees.index);
+routes.get("/employees/:id", admin, employees.show);
+routes.post("/employees", admin, employees.create);
+routes.put("/employees/:id", admin, employees.update);
+routes.delete("/employees/:id", admin, employees.delete);
 
 // Financeiro (admin)
 routes.get("/reports/financial", admin, reports.financial);

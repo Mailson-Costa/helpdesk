@@ -19,6 +19,11 @@ enum TicketStatus {
   CLOSED
 }
 
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+}
+
 model User {
   id                 String   @id @default(uuid())
   name               String
@@ -33,8 +38,10 @@ model User {
   createdAt          DateTime @default(now())
   updatedAt          DateTime @updatedAt
 
-  clientTickets     Ticket[] @relation("ClientTickets")
-  technicianTickets Ticket[] @relation("TechnicianTickets")
+  clientTickets     Ticket[]  @relation("ClientTickets")
+  technicianTickets Ticket[]  @relation("TechnicianTickets")
+  // Funcionário ligado a esta conta (ex.: técnico importado/cadastrado)
+  employee          Employee?
 
   @@map("users")
 }
@@ -84,4 +91,43 @@ model TicketService {
   service Service @relation(fields: [serviceId], references: [id])
 
   @@map("ticket_services")
+}
+
+// Empresa à qual os funcionários estão vinculados
+model Company {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  cnpj      String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  employees Employee[]
+
+  @@map("companies")
+}
+
+// Cadastro de funcionários (independente da conta de acesso/User:
+// um técnico pode ter os dois, ligados por userId)
+model Employee {
+  id            String         @id @default(uuid())
+  name          String
+  // CPF guardado só com dígitos (11), validado na API
+  cpf           String         @unique
+  phone         String
+  email         String         @unique
+  position      String
+  companyId     String
+  admissionDate DateTime       @db.Date
+  status        EmployeeStatus @default(ACTIVE)
+  // Conta de acesso ligada (opcional): técnicos importados ganham User + Employee
+  userId        String?        @unique
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id])
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([status])
+  @@map("employees")
 }

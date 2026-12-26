@@ -8,7 +8,8 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return res.status(err.statusCode).json({ message: err.message });
   }
   if (err instanceof ZodError) {
-    return res.status(400).json({ message: "Erro de validação", issues: err.format() });
+    const message = err.issues[0]?.message ?? "Erro de validação";
+    return res.status(400).json({ message, issues: err.format() });
   }
   if (err instanceof MulterError) {
     return res.status(400).json({ message: err.message });
